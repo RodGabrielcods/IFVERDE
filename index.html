@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <title>IFVerde</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="aplicativo" role="application" aria-label="IFVerde protótipo">
+        <aside class="barra-lateral" aria-label="Barra lateral">
+            <div class="marca">
+                <div class="logo">IFV</div>
+                <div>
+                    <h1>IFVerde</h1>
+                    <p>Gestão simples para hortas</p>
+                </div>
+            </div>
+
+            <nav class="navegacao" aria-label="Menu principal">
+                <button class="ativo" data-view="dashboard" aria-pressed="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 13h8V3H3v10zM13 21h8V11h-8v10zM13 3v6h8V3h-8zM3 21h8v-8H3v8z" fill="currentColor" />
+                    </svg>
+                    Dashboard
+                </button>
+                <button data-view="inventario">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 3h18v4H3V3zm0 7h18v11H3V10z" fill="currentColor" />
+                    </svg>
+                    Estoque
+                </button>
+                <button data-view="financeiro">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 1v22M17 6H9a3 3 0 000 6h6a3 3 0 010 6H7" stroke="currentColor" stroke-width="1.2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Finanças
+                </button>
+                <button data-view="calendario">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M7 2v3M17 2v3M3 8h18M5 22h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                            fill="currentColor" />
+                    </svg>
+                    Calendário
+                </button>
+                <button data-view="config">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path
+                            d="M12 15.5A3.5 3.5 0 1112 8.5a3.5 3.5 0 010 7zM19.4 15a1.8 1.8 0 01.3 1.9 1.8 1.8 0 01-1.6 1.1A7 7 0 0112 21a7 7 0 01-6.1-3.1 1.8 1.8 0 01-1.6-1.1 1.8 1.8 0 01.3-1.9 6.9 6.9 0 010-5.9 1.8 1.8 0 01-.3-1.9 1.8 1.8 0 011.6-1.1A7 7 0 0112 3a7 7 0 016.1 3.1 1.8 1.8 0 011.6 1.1c.3.7.1 1.5-.3 1.9a6.9 6.9 0 010 5.9z"
+                            fill="currentColor" />
+                    </svg>
+                    Configurações
+                </button>
+            </nav>
+
+            <div class="ajuda">
+                <strong>Como usar</strong>
+                <p style="margin:6px 0 0;font-size:13px;color:#6b6b6b">Cadastre produtos, registre vendas e
+                    despesas. Teste o protótipo com quem cuida da horta.</p>
+            </div>
+        </aside>
+
+        <main class="conteudo-principal" id="main">
+            <div class="barra-superior">
+                <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+                <div style="display:flex;gap:12px;align-items:center">
+                    <div class="busca" role="search">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" stroke="#2f8f4a"
+                                stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <input id="caixa-busca" placeholder="Buscar produto..." />
+                    </div>
+                    <div class="usuario">
+                        <div class="avatar" aria-hidden="true"><i class="bx bxs-user"></i></div>
+                        <div style="font-size:14px">
+                            <div style="font-weight:700">Membros de Honra !!!</div>
+                            <div style="font-size:13px;color:#6b6b6b">Equipe IFVerde</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display:flex;gap:8px;align-items:center">
+                    <button class="botao vazado" id="btn-adicionar">+ Novo item</button>
+                    <button class="botao" id="btn-sincronizar">Salvar</button>
+                </div>
+            </div>
+
+            <section id="secao-dashboard">
+                <div class="cartoes" role="region" aria-label="Indicadores">
+                    <div class="cartao">
+                        <h3>Produtos cadastrados</h3>
+                        <p id="contagem-produtos">0</p>
+                    </div>
+                    <div class="cartao">
+                        <h3>Estoque total</h3>
+                        <p id="estoque-total">0 un.</p>
+                    </div>
+                    <div class="cartao">
+                        <h3>Saldo estimado</h3>
+                        <p id="saldo">R$ 0,00</p>
+                    </div>
+                </div>
+
+                <div style="display:flex;gap:14px;margin-top:12px;align-items:flex-start">
+                    <div style="flex:1" class="lista">
+                        <header>
+                            <div>
+                                <strong>Últimas movimentações</strong>
+                                <div class="pequeno">Vendas e registros recentes</div>
+                            </div>
+                            <div class="pequeno">Hoje</div>
+                        </header>
+
+                        <div class="itens" id="movimentacoes">
+                            <div class="pequeno">Sem movimentações ainda, cadastre um produto e registre uma venda.
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside style="width:320px">
+                        <div class="cartao" style="padding:12px">
+                            <h3 style="margin-bottom:8px">Atalhos rápidos</h3>
+                            <div style="display:flex;flex-direction:column;gap:8px">
+                                <button class="botao" id="atalho-adicionar">Cadastrar produto</button>
+                                <button class="botao vazado" id="atalho-venda">Registrar venda</button>
+                                <button class="botao vazado" id="atalho-despesa">Registrar despesa</button>
+                            </div>
+                        </div>
+
+                        <div class="calendario" style="margin-top:12px">
+                            <div style="display:flex;justify-content:space-between;align-items:center">
+                                <strong>Calendário</strong>
+                                <div class="pequeno">Novembro 2025</div>
+                            </div>
+
+                            <div class="grade-calendario" aria-hidden="true">
+                                <div class="dia-calendario">
+                                    <div class="data">1</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">2</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">3</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">4</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">5</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">6</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">7</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">8</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">9</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">10</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">11</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">12</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">13</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">14</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">15</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">16</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">17</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">18</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">19</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">20</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">21</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">22</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">23</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">24</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">25</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">26</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">27</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">28</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">29</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">30</div>
+                                </div>
+                                <div class="dia-calendario">
+                                    <div class="data">31</div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <section id="secao-inventario" style="display:none">
+                <div class="painel">
+                    <div class="lista">
+                        <header>
+                            <div>
+                                <strong>Estoque</strong>
+                                <div class="pequeno">Lista de produtos cadastrados</div>
+                            </div>
+                            <div class="pequeno" id="contagem-estoque">0 itens</div>
+                        </header>
+
+                        <div class="itens" id="lista-produtos">
+                            <div class="pequeno">Nenhum produto cadastrado.</div>
+                        </div>
+                    </div>
+
+                    <aside>
+                        <div class="cartao">
+                            <strong>Cadastrar produto</strong>
+                            <form id="form-adicionar" onsubmit="return false" style="margin-top:8px">
+                                <label>Nome</label>
+                                <input type="text" id="produto-nome" placeholder="Ex: Alface" required>
+                                <label>Quantidade (un.)</label>
+                                <input type="number" id="produto-qtd" min="0" value="1" required>
+                                <label>Preço unitário (R$)</label>
+                                <input type="number" id="produto-preco" step="0.01" min="0" value="1.00" required>
+                                <div style="display:flex;gap:8px;margin-top:8px">
+                                    <button class="botao" id="salvar-produto">Salvar</button>
+                                    <button class="botao vazado" id="limpar-form" type="button">Limpar</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="cartao" style="margin-top:10px">
+                            <strong>Importante</strong>
+                            <p class="pequeno" style="margin-top:8px">Use este espaço para treinar com os responsáveis
+                                pela horta. Não precisa ser perfeito anote o essencial.</p>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <section id="secao-financeiro" style="display:none">
+                <div class="lista">
+                    <header>
+                        <div>
+                            <strong>Finanças</strong>
+                            <div class="pequeno">Entradas e saídas</div>
+                        </div>
+                        <div class="pequeno">Registrar</div>
+                    </header>
+
+                    <div style="margin-top:12px;display:flex;gap:12px;align-items:flex-start">
+                        <div style="flex:1">
+                            <div class="financas">
+                                <div class="cartao" style="padding:12px">
+                                    <strong>Registrar venda</strong>
+                                    <form id="form-venda" onsubmit="return false" style="margin-top:8px">
+                                        <label>Produto</label>
+                                        <select id="venda-produto"></select>
+                                        <label>Quantidade</label>
+                                        <input type="number" id="venda-qtd" value="1" min="1">
+                                        <label>Valor (R$)</label>
+                                        <input type="number" id="venda-valor" step="0.01" min="0">
+                                        <div style="display:flex;gap:8px;margin-top:8px">
+                                            <button class="botao" id="salvar-venda">Registrar</button>
+                                            <button class="botao vazado" id="cancelar-venda"
+                                                type="button">Cancelar</button>
+                                        </div>
+                                    </form>
+                                </div>
+
+                                <div class="cartao" style="padding:12px">
+                                    <strong>Registrar despesa</strong>
+                                    <form id="form-despesa" onsubmit="return false" style="margin-top:8px">
+                                        <label>Descrição</label>
+                                        <input type="text" id="despesa-desc">
+                                        <label>Valor (R$)</label>
+                                        <input type="number" id="despesa-valor" step="0.01" min="0">
+                                        <div style="display:flex;gap:8px;margin-top:8px">
+                                            <button class="botao" id="salvar-despesa">Registrar</button>
+                                            <button class="botao vazado" id="cancelar-despesa"
+                                                type="button">Cancelar</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <aside style="width:320px">
+                            <div class="cartao">
+                                <strong>Resumo</strong>
+                                <div style="margin-top:8px" class="pequeno">Entradas</div>
+                                <p id="total-entradas">R$ 0,00</p>
+                                <div class="pequeno">Saídas</div>
+                                <p id="total-saidas">R$ 0,00</p>
+                                <div class="pequeno">Saldo</div>
+                                <p id="saldo-calculado">R$ 0,00</p>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+            </section>
+
+            <section id="secao-calendario" style="display:none">
+                <div class="calendario">
+                    <div style="display:flex;justify-content:space-between;align-items:center">
+                        <strong>Planejamento</strong>
+                        <div class="pequeno">Use o calendário para anotar colheitas</div>
+                    </div>
+                    <div style="margin-top:10px">
+                        <label>Adicionar lembrete</label>
+                        <div style="display:flex;gap:8px">
+                            <input type="text" id="lembrete-texto" placeholder="Ex: Colher alface">
+                            <input type="date" id="lembrete-data">
+                            <button class="botao" id="salvar-lembrete">Adicionar</button>
+                        </div>
+                        <div id="lista-lembretes" style="margin-top:10px"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="secao-config" style="display:none">
+                <div class="cartao">
+                    <strong>Configurações (protótipo)</strong>
+                    <div class="pequeno" style="margin-top:8px">Idioma, usuário e preferências serão ajustadas em
+                        versões
+                        futuras.</div>
+                </div>
+            </section>
+
+            <footer>Desenvolvido por equipe IFVerde</footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
